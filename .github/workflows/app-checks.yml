@@ -25,8 +25,25 @@ jobs:
       - run: pnpm test
       - run: pnpm typecheck
       - run: pnpm lint
-      - run: pnpm build
       - run: pnpm audit
-      - run: node tests/automation.integration.mjs
-      - run: node tests/feedback.integration.mjs
-      - run: node tests/password-reset.integration.mjs
+      - name: Build and test offer search and automation
+        env:
+          NEXT_PUBLIC_SUPABASE_URL: http://127.0.0.1:3321
+          NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY: fixture-public-key
+        run: |
+          pnpm build
+          node tests/automation.integration.mjs
+      - name: Build and test feedback
+        env:
+          NEXT_PUBLIC_SUPABASE_URL: http://127.0.0.1:3341
+          NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY: fixture-public
+        run: |
+          pnpm build
+          node tests/feedback.integration.mjs
+      - name: Build and test password reset
+        env:
+          NEXT_PUBLIC_SUPABASE_URL: http://127.0.0.1:3331
+          NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY: fixture-public
+        run: |
+          pnpm build
+          node tests/password-reset.integration.mjs
