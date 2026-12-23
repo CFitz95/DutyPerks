@@ -42,9 +42,12 @@ try{
  r=await fetch(origin+'/explore?location=Whidbey%20Island');html=await r.text();assert.match(html,/NAS Whidbey Island MWR Tickets/);assert.doesNotMatch(html,/Naval Base San Diego MWR Tickets/);assert.match(html,/separate from the verified benefit results/);
  r=await fetch(origin+'/explore?location=San%20Diego');html=await r.text();assert.match(html,/Naval Base San Diego MWR Tickets/);assert.doesNotMatch(html,/NAS Whidbey Island MWR Tickets/);
  databaseCalls=0;console.log('Official MWR resources follow the selected region and remain separate from verified offers');
- offerFixture={id:candidateId,title:'Verified fixture offer',description:'Fixture discount',category:'attraction',requirements:null,business_name:'Fixture Museum',city:'San Diego',state:'CA',postal_code:'92101',eligibility:['active_duty'],source_url:'https://example.com/offer',source_name:'Fixture source',verified_at:'2026-12-20T10:00:00+00:00',expires_at:null};
+ offerFixture={id:'00000000-0000-0000-0000-000000000042',title:'Verified fixture offer',description:'Fixture discount',category:'attraction',requirements:null,business_name:'Fixture Museum',city:'San Diego',state:'CA',postal_code:'92101',eligibility:['active_duty'],source_url:'https://example.com/offer',source_name:'Fixture source',verified_at:'2026-12-20T10:00:00.123456+00:00',expires_at:null};
  r=await fetch(origin+'/explore?location=San%20Diego&status=active_duty');html=await r.text();assert.match(html,/Verified fixture offer/);assert.match(html,/1 verified benefit found/);
- offerFixture={...offerFixture,source_url:'http://example.com/offer'};
+ const validOfferFixture=offerFixture;
+ offerFixture={...validOfferFixture,source_url:'http://example.com/offer'};
+ r=await fetch(origin+'/explore?location=San%20Diego');html=await r.text();assert.doesNotMatch(html,/Verified fixture offer/);assert.match(html,/couldn.t load benefits/);
+ offerFixture={...validOfferFixture,id:'not-a-uuid'};
  r=await fetch(origin+'/explore?location=San%20Diego');html=await r.text();assert.doesNotMatch(html,/Verified fixture offer/);assert.match(html,/couldn.t load benefits/);
  offerFixture=null;
  r=await fetch(origin+'/explore?status=not-a-status');html=await r.text();assert.match(html,/select one of the listed filters/);

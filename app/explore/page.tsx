@@ -18,7 +18,8 @@ const categories = [
 ] as const;
 const SourceUrl = z.string().url().refine(url => new URL(url).protocol === "https:");
 const Benefits = z.array(z.object({
-  id: z.string().uuid(), title: z.string(), description: z.string(),
+  // PostgreSQL UUID columns also contain legacy seeded IDs without RFC variant bits.
+  id: z.guid(), title: z.string(), description: z.string(),
   category: z.string(), requirements: z.string().nullable(),
   business_name: z.string(), city: z.string(), state: z.string(),
   postal_code: z.string().nullable(), eligibility: z.array(z.string()),

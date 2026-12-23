@@ -2,7 +2,7 @@ import { NextResponse } from "next/server";
 import { z } from "zod";
 import { getAdmin, sameOrigin } from "../../../../lib/admin-auth";
 import { privateSupabase } from "../../../../lib/private-supabase";
-const Id = z.string().uuid();
+const Id = z.guid();
 const price = z.union([z.literal(""), z.string().regex(/^\d{1,7}(\.\d{1,2})?$/)]);
 const Offer = z.object({
   title: z.string().trim().min(3).max(200), description: z.string().trim().min(10).max(3000),
