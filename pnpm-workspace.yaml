@@ -2,3 +2,10 @@ packages:
   - '.'
 allowBuilds:
   unrs-resolver: true
+# Security backports for vulnerable transitive dependencies; retest before release.
+overrides:
+  'postcss@8.4.31': 8.5.23
+  'cross-spawn@7.0.6': 7.1.1
+  'minimatch@10.2.6': 11.0.10
+  'semver@7.8.5': 7.8.6
+  'semver@6.3.1': 6.3.2

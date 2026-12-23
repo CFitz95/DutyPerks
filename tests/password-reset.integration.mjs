@@ -18,7 +18,7 @@ const mock=http.createServer(async(req,res)=>{
   res.statusCode=404;res.end('{}');
 });
 await new Promise(r=>mock.listen(3331,'127.0.0.1',r));
-const app=spawn(process.execPath,['node_modules/next/dist/bin/next','start','-p','3332'],{cwd:new URL('../',import.meta.url),env:{...process.env,NEXT_PUBLIC_SUPABASE_URL:'http://127.0.0.1:3331',NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY:'fixture-public',ADMIN_EMAIL:'admin@example.com'},stdio:['ignore','pipe','pipe']});
+const app=spawn(process.execPath,['node_modules/next/dist/bin/next','start','-H','127.0.0.1','-p','3332'],{cwd:new URL('../',import.meta.url),env:{...process.env,NEXT_PUBLIC_SUPABASE_URL:'http://127.0.0.1:3331',NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY:'fixture-public',ADMIN_EMAIL:'admin@example.com'},stdio:['ignore','pipe','pipe']});
 try{
   await new Promise((resolve,reject)=>{const timer=setTimeout(()=>reject(Error('Start timeout')),30000);app.stdout.on('data',d=>{if(d.toString().includes('Ready')){clearTimeout(timer);resolve();}});app.on('exit',c=>reject(Error('App exited '+c)));});
   const endpoint=origin+'/api/admin/password-reset';

@@ -14,7 +14,7 @@ const mock=http.createServer(async(req,res)=>{
  res.end('[]');
 });
 await new Promise(resolve=>mock.listen(3341,'127.0.0.1',resolve));
-const app=spawn(process.execPath,['node_modules/next/dist/bin/next','start','-p','3342'],{cwd:new URL('../',import.meta.url),env:{...process.env,NEXT_PUBLIC_SUPABASE_URL:'http://127.0.0.1:3341',NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY:'fixture-public',SUPABASE_SECRET_KEY:'fixture-server-secret',ADMIN_EMAIL:'admin@example.com',CRON_SECRET:'fixture-signing-'+ 'a'.repeat(40)},stdio:['ignore','pipe','pipe']});
+const app=spawn(process.execPath,['node_modules/next/dist/bin/next','start','-H','127.0.0.1','-p','3342'],{cwd:new URL('../',import.meta.url),env:{...process.env,NEXT_PUBLIC_SUPABASE_URL:'http://127.0.0.1:3341',NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY:'fixture-public',SUPABASE_SECRET_KEY:'fixture-server-secret',ADMIN_EMAIL:'admin@example.com',CRON_SECRET:'fixture-signing-'+ 'a'.repeat(40)},stdio:['ignore','pipe','pipe']});
 try{
  await new Promise((resolve,reject)=>{const timer=setTimeout(()=>reject(Error('Start timeout')),30000);app.stdout.on('data',d=>{if(d.toString().includes('Ready')){clearTimeout(timer);resolve();}});app.on('exit',c=>reject(Error('App exited '+c)));});
  let response=await fetch(origin+'/manifest.webmanifest');const manifest=await response.json();assert.equal(manifest.display,'standalone');assert.equal(manifest.start_url,'/');assert.ok(manifest.icons.some(icon=>icon.sizes==='512x512'&&icon.purpose==='maskable'));

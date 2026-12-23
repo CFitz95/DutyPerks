@@ -26,3 +26,7 @@ jobs:
       - run: pnpm typecheck
       - run: pnpm lint
       - run: pnpm build
+      - run: pnpm audit
+      - run: node tests/automation.integration.mjs
+      - run: node tests/feedback.integration.mjs
+      - run: node tests/password-reset.integration.mjs
