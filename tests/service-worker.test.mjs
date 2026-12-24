@@ -7,13 +7,13 @@ function setup(network){
  const handlers={},writes=[],deleted=[];
  const fallback=new Response('Reconnect instead of old offers');
  const context={self:{location:{origin:'https://fixture.example'},addEventListener:(name,handler)=>handlers[name]=handler,skipWaiting:async()=>{},clients:{claim:async()=>{}}},URL,Request:class{constructor(request,options){Object.assign(this,request,options);}},Response,fetch:network,
- caches:{open:async()=>({add:async path=>writes.push(path)}),keys:async()=>['dutyperks-shell-old','dutyperks-shell-v1','another-app-cache'],delete:async key=>deleted.push(key),match:async()=>fallback}};
+ caches:{open:async()=>({add:async path=>writes.push(path)}),keys:async()=>['dutyperks-shell-old','dutyperks-shell-v1','dutyperks-shell-v2','another-app-cache'],delete:async key=>deleted.push(key),match:async()=>fallback}};
  vm.runInNewContext(code,context);return{handlers,writes,deleted};
 }
 test('worker caches only the reconnect page and preserves other apps caches',async()=>{
  const fixture=setup(async()=>new Response('fresh'));let task;
  fixture.handlers.install({waitUntil:promise=>task=promise});await task;assert.deepEqual(fixture.writes,['/offline.html']);
- fixture.handlers.activate({waitUntil:promise=>task=promise});await task;assert.deepEqual(fixture.deleted,['dutyperks-shell-old']);
+ fixture.handlers.activate({waitUntil:promise=>task=promise});await task;assert.deepEqual(fixture.deleted,['dutyperks-shell-old','dutyperks-shell-v1']);
 });
 test('worker does not intercept admin, credentials, feedback submissions or external requests',()=>{
  const fixture=setup(async()=>new Response('fresh'));

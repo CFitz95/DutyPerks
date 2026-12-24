@@ -12,7 +12,7 @@ export default function InstallButton() {
     window.addEventListener("appinstalled", accepted);
     return () => {mode.removeEventListener("change", update);window.removeEventListener("appinstalled", accepted);};
   }, []);
-  if (installed) return <p role="status">You’re using DutyPerks from your home screen.</p>;
+  if (installed) return <p role="status">You’re using Leavebound from your home screen.</p>;
   if (!prompt) return <p>Use your browser’s home-screen option below. Some browsers offer an Install button after you’ve visited the app.</p>;
-  return <button onClick={async () => {const current=prompt;clearPrompt();try{await current.prompt();await current.userChoice;}catch{/* Browser-menu instructions remain available. */}}}>Install DutyPerks</button>;
+  return <button onClick={async () => {const current=prompt;clearPrompt();try{await current.prompt();await current.userChoice;}catch{/* Browser-menu instructions remain available. */}}}>Install Leavebound</button>;
 }
