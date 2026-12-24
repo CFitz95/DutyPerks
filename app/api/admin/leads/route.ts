@@ -20,7 +20,7 @@ export async function POST(request:Request) {
     if(id) {
       const uuid=/^[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$/i;
       if(typeof id!=='string' || !uuid.test(id) || typeof revision!=='string' || !uuid.test(revision)) throw Error('Invalid lead');
-      const r=await db.from('social_leads').update({...lead,revision:randomUUID(),updated_by:admin.id,updated_at:new Date().toISOString()}).eq('id',id).eq('revision',revision).select('id');
+      const r=await db.from('social_leads').update({...lead,review_draft:null,revision:randomUUID(),updated_by:admin.id,updated_at:new Date().toISOString()}).eq('id',id).eq('revision',revision).is('published_benefit_id',null).select('id');
       notice=r.error ? (r.error.code==='23505'?'duplicate':'unavailable') : r.data?.length===1?'saved':'stale';
     } else {
       const r=await db.from('social_leads').insert({...lead,created_by:admin.id,updated_by:admin.id});
