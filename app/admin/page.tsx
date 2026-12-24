@@ -3,6 +3,8 @@ import { getAdmin } from "../../lib/admin-auth";
 import { privateSupabase } from "../../lib/private-supabase";
 import { isMwrSource, safeSourceUrl } from "../../lib/discovery-core.mjs";
 import ReviewForm from "./ReviewForm";
+import { getReviewDraft } from "./review-drafts";
+import BatchReview, { type BatchItem } from "./BatchReview";
 export const dynamic = "force-dynamic";
 const notices: Record<string,string> = {
   "reset-sent": "If this email matches the administrator account, a password-reset email has been requested. Open its link to choose a new password.",
@@ -47,18 +49,30 @@ export default async function AdminPage({ searchParams }: { searchParams: Promis
     if (results.some(r => r.error)) throw new Error("Queue query failed");
     const sources=results[0].data ?? [], candidates=results[1].data ?? [], runs=results[2].data ?? [];
     const offers=results[3].data ?? [], eligibility=results[4].data ?? [], businesses=results[5].data ?? [];
+    const prepared: BatchItem[] = candidates.flatMap(candidate => {
+      const source = sources.find(s=>s.id===candidate.source_id);
+      if (!source?.enabled || candidate.kind==="removed" || candidate.fingerprint!==source.last_hash || !candidate.fingerprint) return [];
+      const draft = getReviewDraft(candidate.id,candidate.fingerprint);
+      if (!draft || offers.some(o=>o.business_id===source.business_id && o.location_id===source.location_id && o.title.trim().toLowerCase()===draft.title.trim().toLowerCase())) return [];
+      try {
+        const url = safeSourceUrl(source.url);
+        if (isMwrSource(url)) return [];
+        return [{id:candidate.id,fingerprint:candidate.fingerprint,name:businesses.find(b=>b.id===source.business_id)?.name ?? "Business",url,draft}];
+      } catch { return []; }
+    });
     return <main>
       <Link href="/">← DutyPerks home</Link><h1>Offer review queue</h1>
       <p>Weekly checks run Mondays at 13:00 UTC (9 AM Eastern during daylight saving time, 8 AM in winter). New finds stay private until you verify and save them.</p>
       <p>This checks selected official San Diego and Whidbey Island websites, including public MWR ticket pages and PDFs. New businesses found through research must be added as approved sources.</p>
       {notice && <p role="status">{notice}</p>}
-      <div style={{display:"flex",gap:20}}>
+      <div style={{display:"flex",flexWrap:"wrap",gap:12}}>
         <Link href="/admin/feedback">Read tester feedback</Link>
         <Link href="/admin/leads">Research discount leads</Link>
         <Link href="/admin/locations">Review location coordinates</Link>
         <form action="/api/admin/run" method="post"><button>Check sources now</button></form>
         <form action="/api/admin/logout" method="post"><button>Sign out</button></form>
       </div>
+      <BatchReview items={prepared}/>
       <h2>Pending reviews ({candidates.length})</h2>
       {candidates.length === 0 && <p>No pending finds. Run a source check to begin.</p>}
       {candidates.map(candidate => {
@@ -81,12 +95,12 @@ export default async function AdminPage({ searchParams }: { searchParams: Promis
           {mwrReference && <p>This is an MWR reference page or ticket catalog. Open it to check current prices and eligibility. Individual attraction offers need their own destination and terms before they can be added; finishing this review does not publish tickets.</p>}
           <details><summary>Source excerpt</summary><pre style={{whiteSpace:"pre-wrap",overflowWrap:"anywhere"}}>{candidate.excerpt || "Previously detected military wording is no longer present."}</pre></details>
           {stale ? <p>This page has newer evidence. Use its newest pending review.</p> :
-            candidate.kind !== "removed" && !mwrReference && <ReviewForm candidate={candidate.id} offers={choices} />}
-          {<div style={{display:"flex",gap:12,marginTop:16}}>
-            {!stale && <form action="/api/admin/review" method="post"><input type="hidden" name="candidate" value={candidate.id}/><button name="action" value="done">Finish reviewing this page</button></form>}
+            candidate.kind !== "removed" && !mwrReference && <ReviewForm candidate={candidate.id} offers={choices} draft={getReviewDraft(candidate.id, candidate.fingerprint)} />}
+          {<div style={{display:"flex",flexWrap:"wrap",gap:12,marginTop:16}}>
+            {!stale && <form action="/api/admin/review" method="post"><input type="hidden" name="candidate" value={candidate.id}/><button name="action" value="done">Close review (does not save)</button></form>}
             <form action="/api/admin/review" method="post"><input type="hidden" name="candidate" value={candidate.id}/><button name="action" value="dismiss">Dismiss this find</button></form>
           </div>}
-          <p>Saving keeps this page open so you can separate multiple offers. Finishing or dismissing does not publish an offer. Changed sources stay hidden until their offers are reverified.</p>
+          <p>Use Save verified offer first and wait for the success message. Closing or dismissing does not publish an offer. Changed sources stay hidden until their offers are reverified.</p>
         </article>;
       })}
       <h2>Recent runs</h2>
