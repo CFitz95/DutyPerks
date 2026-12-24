@@ -5,7 +5,7 @@ import { currentCruisePrograms, cruiseTypes } from '../../lib/cruises-core.mjs';
 
 export const dynamic = 'force-dynamic';
 export const metadata: Metadata = {
-  title: 'Military cruise offers | DutyPerks',
+  title: 'Military cruise offers | Leavebound',
   description: 'Compare military cruise fare offers and onboard credits, check eligibility and extra costs, and visit official cruise line sources.',
 };
 type Params = Record<string, string | string[] | undefined>;
@@ -20,7 +20,7 @@ export default async function Cruises({ searchParams }: { searchParams: Promise<
     <p>Compare cruise fare savings and onboard spending credits. Check who qualifies, what costs extra and how to use each program.</p>
     <aside className="notice" aria-label="Before you choose a cruise">
       <strong>A $0 cruise fare still comes with costs.</strong>
-      <p>Taxes, port expenses, gratuities, transportation and extras may be payable. DutyPerks shares program information; availability, eligibility and bookings are handled by the cruise line. Compare the final total before paying.</p>
+      <p>Taxes, port expenses, gratuities, transportation and extras may be payable. Leavebound shares program information; availability, eligibility and bookings are handled by the cruise line. Compare the final total before paying.</p>
     </aside>
     <form className="cruise-filter" action="/cruises" method="get">
       <label>Offer type<select key={type} name="type" defaultValue={type}>
