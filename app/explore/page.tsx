@@ -67,7 +67,7 @@ export default async function Explore({ searchParams }: { searchParams: Promise<
   }
   return (
     <main>
-      <Link href="/">← DutyPerks home</Link>
+      <Link href="/">← Leavebound home</Link>
       <h1>Explore verified benefits</h1>
       <p>Search by city, Whidbey Island, or ZIP and military status. Only currently valid, verified offers appear in the benefit results.</p>
       <p>City and ZIP searches are exact matches. Whidbey Island includes its listed communities. Distance search is coming later.</p>
