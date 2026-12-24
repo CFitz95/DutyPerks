@@ -45,8 +45,15 @@ try{
  offerFixture={id:'00000000-0000-0000-0000-000000000042',title:'Verified fixture offer',description:'Fixture discount',category:'attraction',requirements:null,business_name:'Fixture Museum',city:'San Diego',state:'CA',postal_code:'92101',eligibility:['active_duty'],source_url:'https://example.com/offer',source_name:'Fixture source',verified_at:'2026-12-20T10:00:00.123456+00:00',expires_at:null};
  r=await fetch(origin+'/explore?location=San%20Diego&status=active_duty');html=await r.text();assert.match(html,/Verified fixture offer/);assert.match(html,/1 verified benefit found/);
  const validOfferFixture=offerFixture;
+ r=await fetch(origin+'/api/offers?location=San%20Diego&status=active_duty');
+ assert.equal(r.status,200);assert.equal(r.headers.get('cache-control'),'no-store');
+ const catalog=await r.json();assert.equal(catalog.length,1);assert.equal(catalog[0].id,validOfferFixture.id);
+ r=await fetch(origin+'/api/offers?location=San%20Diego&location=Oak%20Harbor');assert.equal(r.status,400);
+ r=await fetch(origin+'/api/offers?category=invalid');assert.equal(r.status,400);
+
  offerFixture={...validOfferFixture,source_url:'http://example.com/offer'};
  r=await fetch(origin+'/explore?location=San%20Diego');html=await r.text();assert.doesNotMatch(html,/Verified fixture offer/);assert.match(html,/couldn.t load benefits/);
+ r=await fetch(origin+'/api/offers');assert.equal(r.status,503);
  offerFixture={...validOfferFixture,id:'not-a-uuid'};
  r=await fetch(origin+'/explore?location=San%20Diego');html=await r.text();assert.doesNotMatch(html,/Verified fixture offer/);assert.match(html,/couldn.t load benefits/);
  offerFixture=null;

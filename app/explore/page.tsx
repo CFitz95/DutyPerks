@@ -1,32 +1,11 @@
 import Link from "next/link";
 import { z } from "zod";
-import { supabaseServer } from "../../lib/supabase";
+import { Benefits, categories, queryPublishedOffers, statuses, validOfferFilters } from "../../lib/published-offers";
 import { matchingMwrResources } from "../../lib/mwr-resources";
 import SaveOffer from "../components/SaveOffer";
 
 export const dynamic = "force-dynamic";
 
-const statuses = [
-  ["active_duty", "Active Duty"], ["reserve_guard", "Reserve / Guard"],
-  ["veteran", "Veteran"], ["retired", "Retired"], ["family", "Military Family"]
-] as const;
-const categories = [
-  ["food", "Food"], ["hotel", "Hotels"], ["attraction", "Attractions"],
-  ["tour", "Tours"], ["entertainment", "Entertainment"], ["shopping", "Shopping"],
-  ["automotive", "Automotive"], ["fitness", "Fitness"], ["education", "Education"],
-  ["financial", "Financial"]
-] as const;
-const SourceUrl = z.string().url().refine(url => new URL(url).protocol === "https:");
-const Benefits = z.array(z.object({
-  // PostgreSQL UUID columns also contain legacy seeded IDs without RFC variant bits.
-  id: z.guid(), title: z.string(), description: z.string(),
-  category: z.string(), requirements: z.string().nullable(),
-  business_name: z.string(), city: z.string(), state: z.string(),
-  postal_code: z.string().nullable(), eligibility: z.array(z.string()),
-  source_url: SourceUrl, source_name: z.string().nullable(),
-  verified_at: z.string().datetime({ offset: true }),
-  expires_at: z.string().date().nullable()
-})).max(100);
 type Params = Record<string, string | string[] | undefined>;
 const single = (value: Params[string]) => typeof value === "string" ? value : "";
 const dateLabel = (value: string) => value.slice(0, 10);
@@ -37,31 +16,15 @@ export default async function Explore({ searchParams }: { searchParams: Promise<
   const location = single(params.location).trim();
   const status = single(params.status);
   const category = single(params.category);
-  const invalid = location.length > 120 ||
-    (status !== "" && !statuses.some(([key]) => key === status)) ||
-    (category !== "" && !categories.some(([key]) => key === category)) ||
+  const invalid = !validOfferFilters(location, status, category) ||
     ["location", "status", "category"].some(key => Array.isArray(params[key]));
   let benefits: z.infer<typeof Benefits> = [];
   let error: string | null = invalid ? "Please use a city or ZIP and select one of the listed filters." : null;
   if (!invalid) {
-    let stage = "configuration";
     try {
-      const client = supabaseServer();
-      stage = "connection";
-      const { data, error: queryError, status: responseStatus } = await client.rpc("search_verified_benefits", {
-        p_location: location, p_status: status, p_category: category
-      });
-      if (queryError) {
-        console.error("DutyPerks Explore query failed", {
-          status: responseStatus,
-          code: /^[A-Z0-9]{1,24}$/.test(queryError.code ?? "") ? queryError.code : "unavailable"
-        });
-        throw new Error("Benefits query failed");
-      }
-      stage = "response validation";
-      benefits = Benefits.parse(data);
+      benefits = await queryPublishedOffers(location, status, category);
     } catch {
-      console.error("DutyPerks Explore failure", { stage });
+      console.error("DutyPerks Explore could not load verified offers");
       error = "We couldn’t load benefits right now. Please try again shortly.";
     }
   }
