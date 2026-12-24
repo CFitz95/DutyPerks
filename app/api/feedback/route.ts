@@ -11,7 +11,7 @@ const Feedback = z.object({
   rating:z.union([z.literal(""),z.enum(["1","2","3","4","5"])]),
 });
 const messages = {
-  sent:"Thanks—your feedback has been sent to the DutyPerks team.",
+  sent:"Thanks—your feedback has been sent to the Leavebound team.",
   invalid:"Please check the form. Your message must have 10–2,000 characters and any email address must be valid.",
   busy:"Too many submissions right now. Please wait and try again later.",
   unavailable:"Feedback could not be sent right now. Please try again shortly.",
