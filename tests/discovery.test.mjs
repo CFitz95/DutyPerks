@@ -50,3 +50,32 @@ test('robots rules honor specific agents, longest matches, wildcard, and allow p
  assert.equal(robotsAllows('User-agent: *\nDisallow: /*?','/visit/?x=1'),false);
  assert.equal(robotsAllows('User-agent: *\nDisallow:','/visit/'),true);
 });
+
+test('the 17 manually researched offers are accepted, with narrow scope',()=>{
+ const urls=[
+  "https://100sbuffet.com/restaurantmenu/",
+  "https://www.belmontpark.com/park-promotions",
+  "https://aquarium.ucsd.edu/plan-your-visit/discounts-and-offers",
+  "https://www.comic-con.org/museum/visit/",
+  "https://www.daysinnhc.com/offers/military-rate/",
+  "https://www.flavorsofeastafrica.com/services2",
+  "https://www.fleetscience.org/deals-discounts",
+  "https://www.hoteldel.com/offers/military-appreciation-rate/",
+  "https://www.marisolcoronado.com/specials/free-upgrade-for-active-duty-service-members/",
+  "https://www.niwa.org/visit",
+  "https://www.legoland.com/california/deals/military-offers/",
+  "https://www.loewshotels.com/coronado-bay-resort/specials/military-appreciation-offer",
+  "https://museumofus.org/your-visit",
+  "https://pnwnam.org/location-hours/",
+  "https://www.sdnhm.org/visit/accessibility/nature-is-for-everyone/",
+  "https://shabuworks.com/specials/",
+  "https://villagepizzeriasd.com/"
+];
+ for(const url of urls){
+   assert.equal(safeSourceUrl(url),url);
+   assert.equal(safeSourceUrl(new URL('/robots.txt',url).href),new URL('/robots.txt',url).href);
+   assert.throws(()=>safeSourceUrl(new URL('/unapproved-page',url).href));
+   assert.throws(()=>safeSourceUrl(url+'?target=http://127.0.0.1'));
+ }
+ assert.throws(()=>safeSourceUrl('https://www.fleetscience.org.evil.example/deals-discounts'));
+});
