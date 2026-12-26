@@ -1,7 +1,7 @@
 Deno.serve(async (req) => {
  const reply=(body:unknown,status=200)=>Response.json(body,{status,headers:{"Cache-Control":"no-store"}});
- const key=Deno.env.get("SUPABASE_SERVICE_ROLE_KEY");
- if (!key || req.headers.get("Authorization") !== "Bearer "+key) return reply({error:"Forbidden"},403);
+ const key=Deno.env.get("LEAVEBOUND_TEST_TOKEN");
+ if (!key || key.length < 32 || req.headers.get("x-leavebound-test-token") !== key) return reply({error:"Forbidden"},403);
  if(req.method!=="POST") return reply({error:"POST required"},405);
  const openai=Deno.env.get("OPENAI_API_KEY"), brave=Deno.env.get("BRAVE_SEARCH_API_KEY");
  const check=async (url:string,headers:Record<string,string>)=>{try{const r=await fetch(url,{headers,signal:AbortSignal.timeout(10000),redirect:"error"});await r.body?.cancel();return {ok:r.ok,status:r.status};}catch{return {ok:false,status:0};}};
