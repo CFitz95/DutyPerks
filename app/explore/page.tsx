@@ -65,12 +65,12 @@ export default async function Explore({ searchParams }: { searchParams: Promise<
     }
   }
   return (
-    <main>
-      <Link href="/">← DutyPerks home</Link>
-      <h1>Explore verified benefits</h1>
+    <main className="lb-discover">
+      <Link href="/">← Leavebound home</Link>
+      <p className="eyebrow">The Leavebound collection</p><h1>Discover more.</h1>
       <p>Search by city, Whidbey Island, or ZIP and military status. Only currently valid, verified offers appear in the benefit results.</p>
       <p>City and ZIP searches are exact matches. Whidbey Island includes its listed communities. Distance search is coming later.</p>
-      <form action="/explore" method="get" style={{ display: "grid", gap: 12, maxWidth: 520 }}>
+      <form action="/explore" method="get" className="lb-filter">
         <label>City, area or ZIP<br />
           <input name="location" defaultValue={location.slice(0, 120)} maxLength={120} placeholder="San Diego, Whidbey Island or ZIP" />
         </label>
@@ -95,8 +95,9 @@ export default async function Explore({ searchParams }: { searchParams: Promise<
           <>
             <p>{benefits.length === 100 ? "Showing the first 100 matches. Use filters to narrow your search." : `${benefits.length} verified ${benefits.length === 1 ? "benefit" : "benefits"} found.`}</p>
             {benefits.map(benefit => (
-              <article key={benefit.id} style={{ border: "1px solid #ddd", padding: 16, marginBottom: 16, borderRadius: 8 }}>
-                <p><strong>{benefit.business_name}</strong> · {benefit.city}, {benefit.state}</p>
+              <article key={benefit.id} className="lb-offer">
+                <span className="lb-verified">Verified offer</span>
+                <p className="lb-offer-meta"><strong>{benefit.business_name}</strong> · {benefit.city}, {benefit.state}</p>
                 <h2>{benefit.title}</h2>
                 <p>{benefit.description}</p>
                 <p><strong>Eligibility:</strong> {benefit.eligibility.length ? benefit.eligibility.map(eligibilityLabel).join(", ") : "Check the source for eligibility."}</p>
