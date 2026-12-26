@@ -7,13 +7,13 @@ import PublicAnalytics from "./components/PublicAnalytics";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "DutyPerks",
-  description: "Find verified military offers in San Diego and Whidbey Island.",
-  applicationName: "DutyPerks",
-  appleWebApp: {capable:true,title:"DutyPerks",statusBarStyle:"default"},
+  title: "Leavebound",
+  description: "Discover verified military benefits, travel savings and everyday adventures.",
+  applicationName: "Leavebound",
+  appleWebApp: {capable:true,title:"Leavebound",statusBarStyle:"default"},
   icons: {icon:"/app-icon/32?v=1",apple:"/app-icon/180?v=1"},
 };
-export const viewport: Viewport = {width:"device-width",initialScale:1,themeColor:"#153b45"};
+export const viewport: Viewport = {width:"device-width",initialScale:1,themeColor:"#123b50"};
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
@@ -22,11 +22,11 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <AppSetup>
         <a className="skip-link" href="#page-content">Skip to content</a>
         <div className="site-shell">
-          <header className="site-header"><Link className="brand" href="/">DutyPerks</Link>
+          <header className="site-header"><Link className="brand" href="/">leavebound.</Link>
             <MainNav />
           </header>
           <div id="page-content">{children}</div>
-          <footer className="site-footer"><p>DutyPerks beta · Confirm eligibility and terms with the provider before booking.</p><Link href="/feedback">Feedback and privacy</Link></footer>
+          <footer className="site-footer"><p>Leavebound beta · Confirm eligibility and terms with the provider before booking.</p><Link href="/feedback">Feedback and privacy</Link></footer>
         </div>
         </AppSetup>
         {process.env.VERCEL_ENV === "production" && process.env.DUTYPERKS_ANALYTICS_ENABLED === "true" && <PublicAnalytics />}
