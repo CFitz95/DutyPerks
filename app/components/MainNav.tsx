@@ -3,8 +3,8 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 
 const links = [
-  ['/explore', 'Find offers'], ['/plan', 'My trip'], ['/cruises', 'Cruises'],
-  ['/install', 'Install app'], ['/feedback', 'Give feedback'],
+  ['/', 'Home'], ['/explore', 'Discover'], ['/plan', 'Journeys'], ['/cruises', 'Cruises'],
+  ['/install', 'Get the app'], ['/feedback', 'Feedback'],
 ] as const;
 export default function MainNav() {
   const pathname = usePathname();
