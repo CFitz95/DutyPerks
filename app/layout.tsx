@@ -13,7 +13,7 @@ export const metadata: Metadata = {
   appleWebApp: {capable:true,title:"Leavebound",statusBarStyle:"default"},
   icons: {icon:"/app-icon/32?v=1",apple:"/app-icon/180?v=1"},
 };
-export const viewport: Viewport = {width:"device-width",initialScale:1,themeColor:"#123b50"};
+export const viewport: Viewport = {width:"device-width",initialScale:1,themeColor:"#102c3c"};
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
