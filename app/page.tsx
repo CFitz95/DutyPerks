@@ -23,12 +23,16 @@ export default function Home() {
       <section className="lb-hero">
         <p className="lb-kicker">EXCEPTIONAL EXPERIENCES. EARNED.</p>
         <h1>The world awaits.</h1>
-        <p>Discover verified military benefits, everyday savings and unforgettable experiences.</p>
+        <p>Premium experiences. Verified benefits. Always free.</p>
         <form action="/explore" method="get" className="lb-search">
           <label htmlFor="home-location">Where to next?</label>
           <div><input id="home-location" name="location" maxLength={120} placeholder="City, area or ZIP"/><button type="submit">Explore</button></div>
         </form>
         <Link href="/explore" className="lb-hero-link">Browse all verified offers →</Link>
+      </section>
+      <section className="lb-section lb-promise" aria-label="The Leavebound promise">
+        <p className="eyebrow">The Leavebound promise</p><h2>Earned by you. Always free.</h2>
+        <div className="card-grid"><article className="card"><h3>Free access</h3><p>No subscription or membership fee to discover your military benefits.</p></article><article className="card"><h3>Transparent verification</h3><p>See when each verified benefit was checked and follow its official source for current terms.</p></article><article className="card"><h3>Exceptional experiences</h3><p>Discover everyday savings and memorable escapes, whatever your budget.</p></article></div>
       </section>
       <section className="lb-section">
         <p className="eyebrow">The art of discovery</p><h2>Explore your interests</h2>
@@ -43,7 +47,7 @@ export default function Home() {
         </div>
       </section>
       <section className="lb-trip"><div><p className="lb-kicker">MAKE YOUR LEAVE COUNT</p><h2>Your leave. Your way.</h2><p>Save offers, arrange them by day and open directions. Your itinerary stays on your device.</p></div><Link className="button-link" href="/plan">Plan my trip →</Link></section>
-      <section className="lb-section lb-community"><h2>You've earned the benefits. We'll help you find them.</h2><p>Built for the military community. Help shape Leavebound as we grow.</p><div className="actions"><Link className="button-link" href="/feedback">Share feedback</Link><Link className="button-link secondary" href="/install">Add to your phone</Link></div></section>
+      <section className="lb-section lb-community"><h2>You&apos;ve earned the benefits. We&apos;ll help you find them.</h2><p>Built for the military community. Help shape Leavebound as we grow.</p><div className="actions"><Link className="button-link" href="/feedback">Share feedback</Link><Link className="button-link secondary" href="/install">Add to your phone</Link></div></section>
     </main>
   );
 }
