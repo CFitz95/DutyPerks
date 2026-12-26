@@ -65,12 +65,12 @@ export default async function Explore({ searchParams }: { searchParams: Promise<
     }
   }
   return (
-    <main>
+    <main className="lb-discover">
       <Link href="/">← Leavebound home</Link>
-      <h1>Explore verified benefits</h1>
+      <p className="eyebrow">The Leavebound collection</p><h1>Discover more.</h1>
       <p>Search by city, Whidbey Island, or ZIP and military status. Only currently valid, verified offers appear in the benefit results.</p>
       <p>City and ZIP searches are exact matches. Whidbey Island includes its listed communities. Distance search is coming later.</p>
-      <form action="/explore" method="get" style={{ display: "grid", gap: 12, maxWidth: 520 }}>
+      <form action="/explore" method="get" className="lb-filter">
         <label>City, area or ZIP<br />
           <input name="location" defaultValue={location.slice(0, 120)} maxLength={120} placeholder="San Diego, Whidbey Island or ZIP" />
         </label>
